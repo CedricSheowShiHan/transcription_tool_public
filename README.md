@@ -1,6 +1,6 @@
 # Transcript cleanup
 
-Local tool that cleans up raw meeting transcripts with Gemini, then has an agent pull out the
+Local tool that cleans up raw meeting transcripts with Gemini LLM, then has an agent pull out the
 action items. FastAPI backend, React frontend. Nothing is stored or sent anywhere except the
 Google Gemini API call; runs are written to `runs/` on this machine.
 
