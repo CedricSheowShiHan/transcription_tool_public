@@ -29,15 +29,20 @@ cd frontend && npm install && npm run build && cd ..   # builds the React UI int
 uvicorn app:main --reload --port 3000
 ```
 
-The frontend is a React + Vite app in `frontend/`. `app.py` serves `frontend/dist` when it
-exists and falls back to the old vanilla single-file UI in `static/` when it does not, so the
-API works either way. **Rebuild after changing anything under `frontend/src`** - uvicorn's
-`--reload` only watches `.py` files. For UI work run `npm run dev` in `frontend/` instead: it
-serves on :5173 with hot reload and proxies the API routes to uvicorn on :3000.
+Then open **http://localhost:3000** — one process serves both the page and the API.
 
-Open http://localhost:3000. The page and the API are one server on that port. Keep uvicorn on
-its default `127.0.0.1`; don't add `--host 0.0.0.0`. Restart uvicorn after editing `.env` (the
-reloader only watches `.py` files).
+The frontend is a React + Vite app in `frontend/`, built once up front by the `npm run build`
+step above into `frontend/dist`. `app.py` serves that when it exists, and falls back to the
+older single-file UI in `static/` when it doesn't, so the API works either way.
+
+**Changing the frontend?** uvicorn's `--reload` only watches `.py` files, so rebuild
+(`npm run build`) after any edit under `frontend/src` or the browser will keep showing the old
+version. For a faster loop while actively working on the UI, run `npm run dev` in `frontend/`
+instead - it serves on :5173 with hot reload and proxies API calls through to uvicorn on :3000.
+
+**Keep it local.** Leave uvicorn on its default `127.0.0.1` - don't add `--host 0.0.0.0`. And
+restart uvicorn (not just reload the page) after editing `.env`, since the reloader doesn't
+watch it either.
 
 ## How to use it
 
@@ -220,9 +225,9 @@ README maps each reference to where its pattern ended up.
 - `runAgent` is called from inside `start`'s async body, so it must not read `chunks` from the
   render closure - it would still be `[]`. Chunk text is assembled from `chunksRef` for exactly
   that reason.
-- `app.py` sends `Cache-Control: no-cache` for HTML and a one-year immutable cache for
-  `/assets/*`. Without that, browsers heuristically cache `index.html` and a rebuild looks like
-  nothing changed.
+- `app.py` sends `Cache-Control: no-cache, must-revalidate` for HTML and a one-year immutable
+  cache for `/assets/*`. Without that, browsers heuristically cache `index.html` and a rebuild
+  looks like nothing changed.
 
 ## Model notes
 
