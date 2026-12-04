@@ -170,7 +170,7 @@ export function InputPanel({
                 )}
                 <textarea
                   value={gloss} spellCheck={false}
-                  placeholder={'Nvidia\nTRL\nAcme Robotics'}
+                  placeholder={'Acme Corp\nAPI\nProject Falcon'}
                   onChange={(e) => setGloss(e.target.value)}
                   className={`${field} min-h-[5.5rem] font-mono`}
                 />
